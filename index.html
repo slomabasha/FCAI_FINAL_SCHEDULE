@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بوابة جداول ولجان امتحانات الفاينال — IS • IT • MM | حاسبات بني سويف</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="portal">
+  <div class="page-shell">
+
+    <!-- =====================================================
+         VIEW 1: PORTAL LANDING PAGE (Neutral Academic Navy)
+         ===================================================== -->
+    <div id="portalView" class="portal-view no-print">
+      <header class="portal-header">
+        <div class="brand-badge">
+          <span class="badge-dot"></span>
+          <span>جامعة بني سويف — كلية الحاسبات والذكاء الاصطناعي</span>
+        </div>
+        <h1>بوابة جداول وأماكن لجان الامتحانات</h1>
+        <p class="subtitle">
+          الفرقة الثالثة — امتحانات الفاينال الترم الأول 2026 - 2027
+        </p>
+
+        <div class="dept-pills" aria-label="الأقسام المتاحة">
+          <span class="dept-pill pill-is"><i class="pill-dot"></i>قسم نظم المعلومات (IS)</span>
+          <span class="dept-pill pill-it"><i class="pill-dot"></i>قسم تكنولوجيا المعلومات (IT)</span>
+          <span class="dept-pill pill-mm"><i class="pill-dot"></i>قسم الوسائط المتعددة (MM)</span>
+        </div>
+      </header>
+
+      <section class="search-panel portal-card" aria-label="البحث بالكود الجامعي">
+        <form id="portalSearchForm" class="search-form" autocomplete="off">
+          <label for="portalInput" class="search-label">
+            أدخل الكود الجامعي (6 أرقام) أو ابحث بالاسم — وسيتم توجيهك لجدول قسمك تلقائياً
+          </label>
+          <div class="search-row">
+            <div class="input-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20l-3.5-3.5"></path>
+              </svg>
+              <input
+                id="portalInput"
+                type="text"
+                placeholder="مثال: 240054 أو 240195 أو 240354 أو اكتب اسمك..."
+                aria-label="أدخل الكود الجامعي أو الاسم"
+                spellcheck="false"
+                autofocus
+              />
+              <button type="button" id="portalClearBtn" class="clear-btn hidden" title="مسح" aria-label="مسح البحث">&times;</button>
+              <div id="portalSuggestions" class="suggestions hidden" role="listbox"></div>
+            </div>
+            <button type="submit" class="primary-btn">
+              <span>عرض جدولي</span>
+            </button>
+          </div>
+
+          <div class="search-hints">
+            <span class="hint-text">جرّب مثال لكل قسم:</span>
+            <button type="button" class="chip-btn chip-it" data-id="240054"><i class="chip-dot"></i>IT: 240054</button>
+            <button type="button" class="chip-btn chip-is" data-id="240195"><i class="chip-dot"></i>IS: 240195</button>
+            <button type="button" class="chip-btn chip-mm" data-id="240354"><i class="chip-dot"></i>MM: 240354</button>
+          </div>
+        </form>
+
+        <div id="portalError" class="notice-banner error hidden" role="alert"></div>
+        <div id="portalInfo" class="notice-banner info hidden" role="status"></div>
+      </section>
+
+      <!-- Warning / Disclaimer on Portal Home -->
+      <aside class="disclaimer-box" role="note" aria-label="تنويه وتحذير هام">
+        <div class="disclaimer-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </div>
+        <div class="disclaimer-body">
+          <strong>تنويه وتحذير هام:</strong>
+          هذا الموقع مجهود طلابي مساعد لتسهيل معرفة أماكن اللجان والمدرجات بشكل أسرع، ولا يُغني عن الرجوع للكشوف الرسمية. يُرجى من كل طالب مراجعة جدوله ومكان لجنته من <strong>ملف الـ PDF الرسمي والجدول المعلن من الكلية</strong> قبل موعد الامتحان تفادياً لأي خطأ غير مقصود أو تعديل طارئ في اللجان.
+        </div>
+      </aside>
+
+      <footer class="app-footer">
+        <span>يغطي جميع كشوف أقسام IS و IT و MM (156 صفحة رسمية) &bull; يعمل بدون إنترنت</span>
+      </footer>
+    </div>
+
+    <!-- =====================================================
+         VIEW 2: STUDENT SCHEDULE PAGE (Auto-colored by Dept)
+         ===================================================== -->
+    <div id="resultView" class="result-view hidden">
+      <!-- Top Navigation Bar (Hidden on Print) -->
+      <nav class="result-topbar no-print" aria-label="التنقل والبحث السريع">
+        <div class="topbar-right">
+          <button type="button" id="backBtn" class="back-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <span>الرئيسية</span>
+          </button>
+          <span id="deptHeaderBadge" class="dept-active-badge">قسم نظم المعلومات (IS)</span>
+        </div>
+
+        <form id="quickSearchForm" class="quick-search-form" autocomplete="off">
+          <div class="input-wrap quick-input-wrap">
+            <input
+              id="quickInput"
+              type="text"
+              placeholder="بحث سريع بكود آخر أو اسم..."
+              aria-label="بحث سريع بكود آخر أو اسم"
+              spellcheck="false"
+            />
+            <div id="quickSuggestions" class="suggestions hidden" role="listbox"></div>
+          </div>
+          <button type="submit" class="quick-btn">بحث</button>
+        </form>
+      </nav>
+
+      <div id="resultError" class="notice-banner error no-print hidden" role="alert"></div>
+      <div id="resultInfo" class="notice-banner info no-print hidden" role="status"></div>
+
+      <!-- Action Bar (Hidden on Print) -->
+      <section class="action-bar no-print" aria-label="أدوات الحفظ والطباعة">
+        <div class="action-left">
+          <label class="toggle-control">
+            <input type="checkbox" id="showSeatToggle" checked />
+            <span class="toggle-track"></span>
+            <span class="toggle-text">إظهار رقم الكشف</span>
+          </label>
+        </div>
+        <div class="action-buttons">
+          <button type="button" id="downloadPdfBtn" class="action-btn pdf-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <path d="M12 18v-6"></path>
+              <path d="M9 15l3 3 3-3"></path>
+            </svg>
+            <span>تحميل PDF</span>
+          </button>
+          <button type="button" id="downloadPngBtn" class="action-btn png-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            <span>تحميل كصورة PNG</span>
+          </button>
+          <button type="button" id="printBtn" class="action-btn print-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            <span>طباعة</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Spreadsheet Card (Printable / Screenshot Target) -->
+      <main class="sheet-stage">
+        <div id="sheetCard" class="sheet-card" dir="ltr">
+          <div class="sheet-banner">
+            <div class="sheet-title">FINAL EXAMS 2026 - 2027</div>
+            <div id="sheetDept" class="sheet-subtitle">Department: IS</div>
+          </div>
+
+          <div class="student-bar">
+            <div class="student-meta-item">
+              <span class="meta-label">STUDENT ID</span>
+              <span id="studentIdVal" class="meta-value code-val">—</span>
+            </div>
+            <div class="student-meta-item name-item" dir="rtl">
+              <span class="meta-label-ar">الاسم:</span>
+              <span id="studentNameVal" class="meta-value-ar">—</span>
+            </div>
+            <div class="student-meta-item count-item">
+              <span class="meta-label">EXAMS</span>
+              <span id="studentExamCount" class="meta-value">6</span>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="excel-table" aria-label="جدول الامتحانات ومقرات اللجان">
+              <thead>
+                <tr>
+                  <th class="col-date">DATE</th>
+                  <th class="col-day">DAY</th>
+                  <th class="col-time">TIME</th>
+                  <th class="col-subject">SUBJECT</th>
+                  <th class="col-room">EXAM ROOM</th>
+                </tr>
+              </thead>
+              <tbody id="scheduleBody"></tbody>
+            </table>
+          </div>
+
+          <div class="sheet-footer">
+            <div class="footer-wish">Good Luck &nbsp;|&nbsp; FCAI - Level 3</div>
+            <div class="footer-print-note" dir="rtl">
+              تنويه: يُرجى مراجعة مكان اللجنة والجدول من الكشوف الرسمية للكلية قبل الامتحان.
+            </div>
+          </div>
+        </div>
+
+        <p class="screenshot-tip no-print">
+          يمكنك أخذ لقطة شاشة (Screenshot) للجدول مباشرة أو الضغط على <strong>تحميل PDF</strong> أو <strong>تحميل كصورة PNG</strong> لحفظه بجودة عالية.
+        </p>
+
+        <!-- Warning / Disclaimer Box below Student Schedule -->
+        <aside class="disclaimer-box no-print" role="note" aria-label="تنويه وتحذير هام">
+          <div class="disclaimer-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </div>
+          <div class="disclaimer-body">
+            <strong>تنويه وتحذير هام:</strong>
+            هذا الموقع أداة مساعدة لتسهيل الوصول لأماكن اللجان والمدرجات، ولا يُغني عن الرجوع للكشوف الرسمية. يُرجى من كل طالب مراجعة جدوله ورقم لجنته ومدرجه من <strong>ملف الـ PDF الرسمي والجدول المعلن من الكلية</strong> قبل الامتحان تفادياً لأي خطأ غير مقصود أو تعديل طارئ في اللجان.
+          </div>
+        </aside>
+      </main>
+
+      <footer class="app-footer no-print">
+        <span>كلية الحاسبات والذكاء الاصطناعي — جامعة بني سويف &bull; الفرقة الثالثة (IS • IT • MM)</span>
+      </footer>
+    </div>
+
+  </div>
+
+  <!-- Floating Popup for Unregistered / CS Codes -->
+  <div id="notFoundModal" class="meme-modal no-print hidden" role="dialog" aria-modal="true" aria-label="كود غير موجود في قاعدة البيانات">
+    <div class="meme-backdrop"></div>
+    <div class="meme-card">
+      <button type="button" id="memeCloseBtn" class="meme-close-btn" title="إغلاق" aria-label="إغلاق">&times;</button>
+      <img src="assets/cs-meme.jpg" alt="ارحل لست اخي" class="meme-img" />
+      <button type="button" id="memePlayFallbackBtn" class="meme-sound-btn hidden">
+        <span>🔊 اضغط لتشغيل الصوت</span>
+      </button>
+    </div>
+    <audio id="notFoundAudio" src="assets/cs-sound.mp3" preload="auto"></audio>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
