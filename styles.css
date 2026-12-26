@@ -788,7 +788,36 @@ html, body {
   overflow-x: auto;
 }
 
+.table-stage {
+  position: relative;
+  width: 100%;
+  min-width: 680px;
+}
+
+.row-confetti-host {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  overflow: hidden;
+}
+
+.row-confetti-layer {
+  position: absolute;
+  left: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.row-confetti-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .excel-table {
+  position: relative;
+  z-index: 1;
   width: 100%;
   border-collapse: collapse;
   table-layout: auto;
@@ -890,6 +919,116 @@ html, body {
   border: 1px solid var(--brand-border);
   padding: 1px 8px;
   border-radius: 999px;
+}
+
+/* Completed Exam Row & Celebratory "DONE / تمت بنجاح" Badge */
+.excel-table tbody tr.row-done {
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.09) 0%, rgba(15, 123, 97, 0.14) 55%, rgba(234, 179, 8, 0.09) 100%) !important;
+}
+
+.excel-table tbody tr.row-done td.cell-date {
+  box-shadow: inset 4px 0 0 #0F7B61;
+}
+
+.excel-table tbody tr.row-done td.cell-room {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  position: relative;
+}
+
+.done-cell-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.done-badge {
+  position: relative;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  direction: ltr;
+  padding: 2px 10px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  animation: doneBadgePop 0.48s cubic-bezier(0.22, 1.25, 0.36, 1) both;
+}
+
+.done-badge:hover .done-seal-svg {
+  transform: scale(1.08) rotate(-6deg);
+}
+
+.done-seal-svg {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 5px rgba(15, 123, 97, 0.25));
+  transition: transform 0.22s ease;
+}
+
+.done-text-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.12;
+}
+
+.done-en-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-en);
+  font-size: 0.94rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #0D6E55;
+}
+
+.done-check-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.done-ar-row {
+  font-family: var(--font-ar);
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #0B5C47;
+  margin-top: 1px;
+}
+
+.done-accent-svg {
+  width: 18px;
+  height: 34px;
+  flex-shrink: 0;
+  opacity: 0.95;
+}
+
+.done-room-sub {
+  font-family: var(--font-ar);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #5D6A74;
+  line-height: 1.2;
+  opacity: 0.85;
+}
+
+@keyframes doneBadgePop {
+  0% { opacity: 0; transform: scale(0.72); }
+  70% { opacity: 1; transform: scale(1.06); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .done-badge {
+    animation: none;
+  }
 }
 
 /* Sheet Footer */
@@ -1202,5 +1341,13 @@ html, body {
 
   .excel-table tbody tr:nth-child(even) {
     background: #FFFFFF !important;
+  }
+
+  .excel-table tbody tr.row-done {
+    background: #E6F6F0 !important;
+  }
+
+  .table-stage {
+    min-width: 0 !important;
   }
 }

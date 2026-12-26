@@ -188,18 +188,21 @@
           </div>
 
           <div class="table-scroll">
-            <table class="excel-table" aria-label="جدول الامتحانات ومقرات اللجان">
-              <thead>
-                <tr>
-                  <th class="col-date">DATE</th>
-                  <th class="col-day">DAY</th>
-                  <th class="col-time">TIME</th>
-                  <th class="col-subject">SUBJECT</th>
-                  <th class="col-room">EXAM ROOM</th>
-                </tr>
-              </thead>
-              <tbody id="scheduleBody"></tbody>
-            </table>
+            <div id="tableStage" class="table-stage">
+              <table id="excelTable" class="excel-table" aria-label="جدول الامتحانات ومقرات اللجان">
+                <thead>
+                  <tr>
+                    <th class="col-date">DATE</th>
+                    <th class="col-day">DAY</th>
+                    <th class="col-time">TIME</th>
+                    <th class="col-subject">SUBJECT</th>
+                    <th class="col-room">EXAM ROOM</th>
+                  </tr>
+                </thead>
+                <tbody id="scheduleBody"></tbody>
+              </table>
+              <div id="rowConfettiHost" class="row-confetti-host no-print" aria-hidden="true"></div>
+            </div>
           </div>
 
           <div class="sheet-footer">
